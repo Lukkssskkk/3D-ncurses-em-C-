@@ -9,8 +9,11 @@
 #include <functional>
 #include <algorithm>
 #include <string>
-#include <strstream>
+#include <sstream>
+#include <memory>
+#include <cctype>
 
+namespace mini_lib{
 //Inicialização basica de coisas Ncurses
 inline void Init(){
     initscr();
@@ -162,3 +165,5 @@ void global_rotate(Point &p, double ax, double ay, double az) {
 }
 
 /* ******************************************************** */
+
+};

@@ -1,8 +1,10 @@
 #pragma once
 #include"window.hpp"
 
-// Camera de um contexto ncurses 3d
-class Camera{
+namespace camera{
+    using namespace mini_lib;
+    // Camera de um contexto ncurses 3d
+    class Camera{
     private:
         Wind& w;
         double ax,ay,az;
@@ -83,8 +85,8 @@ class Camera{
             return p;
         }
 };
-//Compute a luminosidade:
-inline double computeLighting(Point p, Point normal, Point light, Camera &cam, Wind &w){
+    //Compute a luminosidade:
+    inline double computeLighting(Point p, Point normal, Point light, Camera &cam, Wind &w){
     Point ld = normalize({
         light.x - p.x,
         light.y - p.y,
@@ -95,3 +97,4 @@ inline double computeLighting(Point p, Point normal, Point light, Camera &cam, W
     double fog = exp(-cam.dist(p)/w.ilum_max);
     return intensity * fog;
 }
+};
